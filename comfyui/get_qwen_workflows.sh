@@ -38,7 +38,6 @@ dl() {
   echo "↓ Downloading $filename from $repo..."
   "$HF" download "$repo" "$remote" \
       --repo-type model \
-      --cache-dir "$HF_HOME" \
       --local-dir "$dest_dir"
 
   # HuggingFace CLI retains the remote folder structure (e.g. split_files/text_encoders/...)
