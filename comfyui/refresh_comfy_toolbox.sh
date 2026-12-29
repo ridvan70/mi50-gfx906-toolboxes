@@ -31,22 +31,22 @@ else
     echo ">>> Toolbox '$TOOLBOX_NAME' not found. Will create a fresh one."
 fi
 
-echo ">>> Creating new toolbox..."
-toolbox create "$TOOLBOX_NAME" \
+echo ">>> Creating new distrobox..."
+distrobox create \
+    --name "$TOOLBOX_NAME" \
     --image "$IMAGE" \
-    -- \
-    --device /dev/dri --device /dev/kfd \
-    --group-add video --group-add render --group-add sudo \
-    --security-opt seccomp=unconfined \
-    --publish 8188:8188
+    --additional-flags "--device /dev/dri --device /dev/kfd \
+        --group-add video --group-add render --group-add sudo \
+        --security-opt seccomp=unconfined \
+        --publish 8188:8188"
 
 # Surgically remove ONLY the specific old ComfyUI image if it was replaced
 if [ -n "$OLD_IMAGE_ID" ] && [ "$OLD_IMAGE_ID" != "$IMAGE_ID" ]; then
-    echo ">>> Cleaning up previous ComfyUI toolbox image ($OLD_IMAGE_ID)..."
+    echo ">>> Cleaning up previous ComfyUI distrobox image ($OLD_IMAGE_ID)..."
     podman rmi -f "$OLD_IMAGE_ID" || true
 fi
 
 echo "============================================="
-echo "✅ Toolbox successfully refreshed and ready!"
-echo "👉 Enter with: toolbox enter $TOOLBOX_NAME"
+echo "✅ Distrobox successfully refreshed and ready!"
+echo "👉 Enter with: distrobox enter $TOOLBOX_NAME"
 echo "============================================="
