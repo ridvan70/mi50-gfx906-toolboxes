@@ -3,7 +3,7 @@ set -e
 set -o pipefail
 
 cd $(dirname $0)
-source preset.rocm-7.2.1.sh || true # Provide fallback if empty
+source preset.rocm-6.3.3.sh || true # Provide fallback if empty
 source ../env.sh "comfyui" "pytorch"
 
 mkdir -p ./logs
